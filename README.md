@@ -1,6 +1,6 @@
 # embclust
 
-Clustering of ~4M pangenome protein embeddings with HDBSCAN and PLSCAN, evaluated against an MMseqs2 family clustering as reference.
+Frame to apply HDBSCAN and PLSCAN to protein language model embeddings. Clustering was tested on ~4M pangenome protein embeddings, evaluated against an MMseqs2 family clustering as reference.
 
 ## Installation
 
