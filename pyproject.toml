@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embclust"
+version = "0.1.0"
+description = "Clustering of pangenome protein embeddings (HDBSCAN/PLSCAN) compared to an MMseqs2 baseline"
+requires-python = ">=3.10"
+dependencies = ["click", "numpy", "pandas", "matplotlib", "fast_plscan"]
+
+[project.scripts]
+embclust = "embclust.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
