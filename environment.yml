@@ -1,4 +1,4 @@
-name: embclust
+name: clustembed
 channels:
   - rapidsai
   - conda-forge
