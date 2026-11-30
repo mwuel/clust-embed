@@ -6,7 +6,7 @@ Framework to apply HDBSCAN and PLSCAN to protein language model embeddings. Clus
 
 ```bash
 conda env create -f environment.yml
-conda activate embclust
+conda activate clustembed
 ```
 
 Requires an NVIDIA GPU (RAPIDS/cuML) for PCA, UMAP and HDBSCAN.
