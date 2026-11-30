@@ -5,7 +5,7 @@ from cuml.decomposition import PCA
 from cuml.preprocessing import normalize
 
 
-@click.command('PCA')
+@click.command('pca')
 @click.option('--input_file', '-i', type=click.Path(exists=True))
 @click.option('--n_components', '-c', type=int, required=True, help="Number of components to reduce data to.")
 @click.option('--iterated_power', '-p', type=int, default=3, required=False, help="Iterated power used in solving.")

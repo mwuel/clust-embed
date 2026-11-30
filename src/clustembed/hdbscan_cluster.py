@@ -4,7 +4,7 @@ from cuml.cluster import HDBSCAN
 from time import time
 
 
-@click.command('HDBSCAN')
+@click.command('hdbscan')
 @click.option('--input_file_embed', '-i', type=click.Path(exists=True))
 @click.option('--input_file_genids', '-g', type=click.Path(exists=True))
 @click.option('--min_samples', '-s', type=int, default=5, required=False, help="Amount of samples that are needed to form a cluster")

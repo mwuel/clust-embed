@@ -136,7 +136,7 @@ def plot_grouped(results, families, path, ncols, pair, title):
     fig.savefig(path, bbox_inches="tight")
 
 
-@click.command('FAM_RECOV')
+@click.command('fam-recov')
 @click.option('--input_ref', '-r', type=click.Path(exists=True), required=True)
 @click.option('--input_emb', '-e', type=click.Path(exists=True), required=True, multiple=True,
               help="Embedding clustering(s). Repeat -e for several inputs.")

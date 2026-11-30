@@ -19,7 +19,7 @@ def compute_medoids(X, core, probs, labels, max_exact=20_000):
             out[c] = idx[np.argmin(((X[idx] - cen) ** 2).sum(1))]
     return out
 
-@click.command('PLSCAN')
+@click.command('plscan')
 @click.option('--input_file', '-i', type=click.Path(exists=True))
 @click.option('--input_file_gen_id', '-g', type=click.Path(exists=True))
 @click.option('--output', '-o', type=str)

@@ -6,7 +6,7 @@ from cuml.manifold import UMAP
 from cuml.preprocessing import normalize
 
 
-@click.command('UMAP')
+@click.command('umap')
 @click.option('--input_file', '-i', type=click.Path(exists=True))
 @click.option('--n_components', '-c', type=int, required=True, help="Number of components to reduce data to.")
 @click.option('--n_neigbours', '-n', type=int, default=10, required=False, help="Neighbourhood parameter")
