@@ -15,16 +15,16 @@ Requires an NVIDIA GPU (RAPIDS/cuML) for PCA, UMAP and HDBSCAN.
 
 ```bash
 # 1. Dimensionality reduction
-embclust pca  -i embeddings.npy -c 50 -o pca_50d
-embclust umap -i embeddings.npy -c 10 -o umap_10d
+clustembed pca  -i embeddings.npy -c 50 -o pca_50d
+clustembed umap -i embeddings.npy -c 10 -o umap_10d
 
 # 2. Clustering
-embclust hdbscan -i umap_10d.npy -g gene_ids.txt -c 5 -s 5 -o hdbscan.tsv
-embclust plscan  -i umap_10d.npy -g gene_ids.txt -s 5 -o plscan.tsv
+clustembed hdbscan -i umap_10d.npy -g gene_ids.txt -c 5 -s 5 -o hdbscan.tsv
+clustembed plscan  -i umap_10d.npy -g gene_ids.txt -s 5 -o plscan.tsv
 
 # 3. Evaluation
-embclust analyze -i hdbscan.tsv -n 76 -o hdbscan
-embclust fam-recov -r mmseqs_ref.tsv -f families.txt \
+clustembed analyze -i hdbscan.tsv -n 76 -o hdbscan
+clustembed fam-recov -r mmseqs_ref.tsv -f families.txt \
     -e hdbscan.tsv -e plscan.tsv -l HDBSCAN -l PLSCAN -o results/recovery
 ```
 
