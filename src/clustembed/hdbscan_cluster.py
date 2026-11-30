@@ -17,7 +17,6 @@ from time import time
 
 def hdbscan(input_file_embed,input_file_genids, min_samples, eps, output, min_cluster_size,cluster_selection_method, jitter):
     """Apply HDBSCAN clustering algorithm to input (reduced) embeddings."""
-    start = time()
     click.echo("Running HDBSCAN...")
     embeddings = np.load(input_file_embed)
     if jitter > 0:
@@ -47,4 +46,3 @@ def hdbscan(input_file_embed,input_file_genids, min_samples, eps, output, min_cl
 
     np.savetxt(output,easy_cluster, delimiter="\t", fmt='%s')
     click.echo("HDBSCAN clustering results saved")
-    click.echo(f"Took {time()-start} seconds")

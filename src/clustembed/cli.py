@@ -1,5 +1,5 @@
 import click
-from .pca import pca
+from .pca_reduce import pca
 from .umap_reduce import umap
 from .plscan_cluster import plscan
 from .hdbscan_cluster import hdbscan

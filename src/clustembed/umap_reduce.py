@@ -4,7 +4,6 @@ import cudf
 import cupy as cp
 from cuml.manifold import UMAP
 from cuml.preprocessing import normalize
-from datetime import datetime
 
 
 @click.command('UMAP')
@@ -20,13 +19,9 @@ def umap(n_components, n_neigbours, min_dist,input_file, out_file):
     embeddings = cp.load(input_file)
     click.echo("Done")
     embeddings = normalize(embeddings)
-    #embedding_df = cudf.DataFrame(embeddings)
-    #print(embedding_df.head())
-    #del embeddings
     click.echo("Running UMAP...")
     umap_model = UMAP(n_components = n_components, n_neighbors=n_neigbours, min_dist=min_dist)
     reduced_embed = umap_model.fit_transform(embeddings)
     print(reduced_embed.shape)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     cp.save(f"{out_file}.npy",reduced_embed)
     print("UMAP results saved")

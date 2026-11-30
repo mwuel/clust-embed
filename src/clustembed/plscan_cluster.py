@@ -4,7 +4,6 @@ from fast_plscan import PLSCAN
 from fast_plscan import compute_medoid_indices_from_features
 import matplotlib.pyplot as plt
 import os
-import time
 
 
 def compute_medoids(X, core, probs, labels, max_exact=20_000):
@@ -34,9 +33,7 @@ def plscan(input_file, min_samples, input_file_gen_id, output, layers):
     n = int(os.environ.get("SLURM_CPUS_PER_TASK", 1))
     embeddings = np.load(input_file).astype(np.float32)
     genes = np.loadtxt(input_file_gen_id, dtype=str)
-    start = time.time()
     plscan = PLSCAN(min_samples = min_samples, num_threads=n).fit(embeddings)
-    end = time.time()
     core_distances = plscan.core_distances_
 
     if layers > 1:
@@ -70,7 +67,6 @@ def plscan(input_file, min_samples, input_file_gen_id, output, layers):
         np.savetxt(output, easy_cluster,delimiter="\t", fmt='%s')
         click.echo("Clustering results saved")
 
-    click.echo(f"Clustering took {end-start} seconds")
 
     # sorted_indices = np.argsort(clustering)
     # easy_cluster = np.column_stack((clustering[sorted_indices],genes[sorted_indices]))
